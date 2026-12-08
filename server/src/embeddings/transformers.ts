@@ -1,4 +1,4 @@
-import { type FeatureExtractionPipeline, pipeline } from "@huggingface/transformers";
+import { env, type FeatureExtractionPipeline, pipeline } from "@huggingface/transformers";
 import type { Embedder } from "./embedder.ts";
 
 export interface TransformersEmbedderOptions {
@@ -48,6 +48,10 @@ export class TransformersEmbedder implements Embedder {
   }
 
   private load(): Promise<FeatureExtractionPipeline> {
+    // transformers.js 4.3 resolves at least one file (config.json) through the global cache
+    // directory even when `cache_dir` is passed, so set both; otherwise a pre-baked cache (Docker
+    // image) is incomplete and that file is fetched from the Hub on every start.
+    if (this.options.cacheDir) env.cacheDir = this.options.cacheDir;
     this.extractor ??= pipeline("feature-extraction", this.options.model, {
       dtype: this.options.dtype,
       ...(this.options.cacheDir ? { cache_dir: this.options.cacheDir } : {}),
