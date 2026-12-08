@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { sources } from "../test/fetch.ts";
+import type { SourceRef } from "../api.ts";
+import { backupsSource, sources } from "../test/fetch.ts";
 import { AnswerText } from "./AnswerText.tsx";
 
 describe("AnswerText", () => {
@@ -37,6 +38,16 @@ describe("AnswerText", () => {
 
     rerender(<AnswerText text="Kept 30 days [1]." sources={sources} activeSource={1} snippetId="s" onCite={onCite} />);
     expect(screen.getByRole("button", { name: /^Source 1/ })).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("does not repeat the document title when it is also the top heading", () => {
+    const source: SourceRef = {
+      ...backupsSource,
+      documentTitle: "Maintenance",
+      headingPath: ["Maintenance", "Calibration"],
+    };
+    render(<AnswerText text="Calibrate [1]." sources={[source]} activeSource={null} snippetId="s" onCite={() => {}} />);
+    expect(screen.getByRole("button", { name: "Source 1: Maintenance, Calibration" })).toBeVisible();
   });
 
   it("renders no buttons before sources are known", () => {

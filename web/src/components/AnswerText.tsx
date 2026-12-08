@@ -2,8 +2,14 @@ import { Fragment } from "react";
 import type { SourceRef } from "../api.ts";
 import { splitCitations } from "../citations.ts";
 
+/** Heading path under the document title; the top-level heading is usually the title itself. */
+export function sectionPath(source: SourceRef): string {
+  const path = source.headingPath[0] === source.documentTitle ? source.headingPath.slice(1) : source.headingPath;
+  return path.join(" › ");
+}
+
 export function sourceLabel(source: SourceRef): string {
-  const section = source.headingPath.join(" › ");
+  const section = sectionPath(source);
   return section ? `${source.documentTitle}, ${section}` : source.documentTitle;
 }
 

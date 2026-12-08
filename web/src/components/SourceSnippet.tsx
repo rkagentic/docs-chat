@@ -1,4 +1,5 @@
 import type { SourceRef } from "../api.ts";
+import { sectionPath } from "./AnswerText.tsx";
 
 interface SourceSnippetProps {
   id: string;
@@ -8,7 +9,7 @@ interface SourceSnippetProps {
 
 /** The retrieved passage behind a citation, shown inline under the answer. */
 export function SourceSnippet({ id, source, onClose }: SourceSnippetProps) {
-  const section = source.headingPath.join(" › ");
+  const section = sectionPath(source);
   return (
     <section id={id} className="snippet" aria-label={`Source ${source.n}`}>
       <div className="snippet-header">
