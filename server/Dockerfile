@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Build context is the repository root (see docker-compose.yml).
-FROM node:24.23.0-slim AS build
+FROM node:26.14.0-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY server/package.json server/
@@ -14,7 +14,7 @@ RUN npm run build --workspace server
 ENV MODEL_CACHE_DIR=/app/models
 RUN node server/dist/embeddings/download.js
 
-FROM node:24.23.0-slim AS prod-deps
+FROM node:26.14.0-slim AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY server/package.json server/
@@ -23,7 +23,7 @@ RUN npm ci --workspace server --omit=dev --no-audit --no-fund \
     # onnxruntime-node bundles native binaries for every OS; this image only needs Linux.
     && rm -rf node_modules/onnxruntime-node/bin/napi-v*/darwin node_modules/onnxruntime-node/bin/napi-v*/win32
 
-FROM node:24.23.0-slim
+FROM node:26.14.0-slim
 ENV NODE_ENV=production \
     PORT=4100 \
     MODEL_CACHE_DIR=/app/models
