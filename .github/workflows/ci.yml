@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ATLAS_LOCAL_IMAGE: mongodb/mongodb-atlas-local:9.0.4
+
+jobs:
+  check:
+    name: Lint, format and typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+
+  test:
+    name: Unit, API and web tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  integration:
+    name: Integration tests and retrieval eval (Atlas Local)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27118/?directConnection=true
+      MODEL_CACHE_DIR: ${{ github.workspace }}/.cache/models
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Started with docker run rather than `services:` so the wait below can use the image's
+      # own health probe and print the container log if it never becomes healthy.
+      - name: Start Atlas Local
+        run: |
+          docker run -d --name atlas-local -p 127.0.0.1:27118:27017 \
+            --health-cmd "/usr/local/bin/runner healthcheck" \
+            --health-interval 3s --health-timeout 30s --health-retries 60 \
+            "$ATLAS_LOCAL_IMAGE"
+      - run: npm ci
+      - name: Cache the embedding model
+        uses: actions/cache@v6
+        with:
+          path: .cache/models
+          key: models-${{ hashFiles('server/src/config.ts') }}
+      - run: npm run download-model --workspace server
+      - name: Wait for Atlas Local
+        run: |
+          for _ in $(seq 1 100); do
+            status="$(docker inspect --format '{{.State.Health.Status}}' atlas-local)"
+            if [ "$status" = healthy ]; then echo "Atlas Local is healthy"; exit 0; fi
+            sleep 3
+          done
+          docker logs atlas-local
+          exit 1
+      - run: npm run test:integration
+      - name: Retrieval eval
+        run: npm run eval:retrieval -- --json eval-results.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: retrieval-eval
+          path: server/eval-results.json
+      - name: Atlas Local logs
+        if: failure()
+        run: docker logs atlas-local
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  compose:
+    name: Docker Compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # No API key in CI: the fake answer model stands in for Claude and labels its output.
+      LLM_PROVIDER: fake
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and start the stack
+        run: docker compose -p docs-chat up -d --build --wait --wait-timeout 600
+      - name: Upload, ingest, search and chat
+        run: scripts/smoke.sh
+      - name: Service logs
+        if: failure()
+        run: docker compose -p docs-chat logs --no-color
+      - name: Stop the stack
+        if: always()
+        run: docker compose -p docs-chat down -v
