@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Node is pinned to 24 LTS (.nvmrc / CI and the Dockerfiles); majors are upgraded deliberately.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
@@ -22,6 +26,10 @@ updates:
       - /web
     schedule:
       interval: weekly
+    ignore:
+      # Node is pinned to 24 LTS (.nvmrc / CI and the Dockerfiles); majors are upgraded deliberately.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
     groups:
       docker-minor-and-patch:
         update-types: [minor, patch]
