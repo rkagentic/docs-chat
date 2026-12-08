@@ -1,0 +1,186 @@
+{
+  "description": "Labeled retrieval questions for the fictional Fernhollow GC-7 handbook in eval/corpus. A retrieved chunk is relevant when it comes from `file` and its heading path contains `section`.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How many irrigation zones can one controller handle?",
+      "relevant": [
+        { "file": "01-overview.md", "section": "Technical specifications" },
+        { "file": "01-overview.md", "section": "System components" }
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "What is the wireless range between the hub and the soil sensors?",
+      "relevant": [{ "file": "01-overview.md", "section": "Technical specifications" }]
+    },
+    {
+      "id": "q03",
+      "question": "Can I use a 5 GHz Wi-Fi network?",
+      "relevant": [
+        { "file": "02-installation.md", "section": "Before you start" },
+        { "file": "01-overview.md", "section": "Technical specifications" }
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "How do I pair a new soil sensor?",
+      "relevant": [{ "file": "02-installation.md", "section": "Pairing sensor pods" }]
+    },
+    {
+      "id": "q05",
+      "question": "Which terminal does the shared valve wire go to?",
+      "relevant": [{ "file": "02-installation.md", "section": "Wiring the valve module" }]
+    },
+    {
+      "id": "q06",
+      "question": "Can I plug my water pump directly into the valve module?",
+      "relevant": [
+        { "file": "02-installation.md", "section": "Wiring the valve module" },
+        { "file": "09-warranty-safety.md", "section": "What the warranty does not cover" }
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "What is the default soil moisture target?",
+      "relevant": [{ "file": "03-watering.md", "section": "Moisture-based watering" }]
+    },
+    {
+      "id": "q08",
+      "question": "What does mist mode do and when should I use it?",
+      "relevant": [{ "file": "03-watering.md", "section": "Drip and mist modes" }]
+    },
+    {
+      "id": "q09",
+      "question": "How much rain cancels an outdoor watering run?",
+      "relevant": [{ "file": "03-watering.md", "section": "Rain skip" }]
+    },
+    {
+      "id": "q10",
+      "question": "What is the longest a single watering run can last?",
+      "relevant": [{ "file": "03-watering.md", "section": "Safety limits" }]
+    },
+    {
+      "id": "q11",
+      "question": "Why does watering pause when it gets very cold?",
+      "relevant": [{ "file": "03-watering.md", "section": "Frost protection" }]
+    },
+    {
+      "id": "q12",
+      "question": "What happens when two zones are scheduled at the same moment?",
+      "relevant": [{ "file": "03-watering.md", "section": "Schedules" }]
+    },
+    {
+      "id": "q13",
+      "question": "When do the vents shut because of wind?",
+      "relevant": [{ "file": "04-climate.md", "section": "Vent control" }]
+    },
+    {
+      "id": "q14",
+      "question": "At what temperature does the heat alarm go off?",
+      "relevant": [{ "file": "04-climate.md", "section": "Heat alarm" }]
+    },
+    {
+      "id": "q15",
+      "question": "Can the GC-7 inject CO2 into the greenhouse?",
+      "relevant": [{ "file": "04-climate.md", "section": "CO2 readings" }]
+    },
+    {
+      "id": "q16",
+      "question": "How does the controller deal with high humidity?",
+      "relevant": [{ "file": "04-climate.md", "section": "Humidity" }]
+    },
+    {
+      "id": "q17",
+      "question": "What does error E-214 mean?",
+      "relevant": [{ "file": "05-troubleshooting.md", "section": "E-214: Valve stuck open" }]
+    },
+    {
+      "id": "q18",
+      "question": "My hub shows E-410, what should I check?",
+      "relevant": [{ "file": "05-troubleshooting.md", "section": "E-410: Cloud unreachable" }]
+    },
+    {
+      "id": "q19",
+      "question": "What does a fast red blinking status light mean?",
+      "relevant": [{ "file": "05-troubleshooting.md", "section": "Status light patterns" }]
+    },
+    {
+      "id": "q20",
+      "question": "How do I wipe the hub before selling it?",
+      "relevant": [{ "file": "05-troubleshooting.md", "section": "Factory reset" }]
+    },
+    {
+      "id": "q21",
+      "question": "What battery does a sensor pod take and how long does it last?",
+      "relevant": [{ "file": "06-maintenance.md", "section": "Replacing a pod battery" }]
+    },
+    {
+      "id": "q22",
+      "question": "How do I calibrate the sensors for coco coir?",
+      "relevant": [{ "file": "06-maintenance.md", "section": "Calibrating moisture sensors" }]
+    },
+    {
+      "id": "q23",
+      "question": "How do I protect the valves from freezing over winter?",
+      "relevant": [{ "file": "06-maintenance.md", "section": "Winterising the valves" }]
+    },
+    {
+      "id": "q24",
+      "question": "How much does the Grower plan cost?",
+      "relevant": [{ "file": "07-account-billing.md", "section": "Plans" }]
+    },
+    {
+      "id": "q25",
+      "question": "Can I get my money back after subscribing?",
+      "relevant": [{ "file": "07-account-billing.md", "section": "Refunds" }]
+    },
+    {
+      "id": "q26",
+      "question": "What happens to my data when I close my account?",
+      "relevant": [{ "file": "07-account-billing.md", "section": "Closing your account" }]
+    },
+    {
+      "id": "q27",
+      "question": "What port does the local API listen on?",
+      "relevant": [{ "file": "08-api-integrations.md", "section": "Local REST API" }]
+    },
+    {
+      "id": "q28",
+      "question": "How many API requests can I make per minute?",
+      "relevant": [{ "file": "08-api-integrations.md", "section": "Rate limits" }]
+    },
+    {
+      "id": "q29",
+      "question": "How can my server verify that a webhook came from the hub?",
+      "relevant": [{ "file": "08-api-integrations.md", "section": "Webhooks" }]
+    },
+    {
+      "id": "q30",
+      "question": "How long is the warranty?",
+      "relevant": [{ "file": "09-warranty-safety.md", "section": "Limited warranty" }]
+    },
+    {
+      "id": "q31",
+      "question": "Is the hub waterproof?",
+      "relevant": [
+        { "file": "01-overview.md", "section": "Technical specifications" },
+        { "file": "02-installation.md", "section": "Mounting the hub" },
+        { "file": "09-warranty-safety.md", "section": "What the warranty does not cover" }
+      ]
+    },
+    {
+      "id": "q32",
+      "question": "How do I return a faulty valve module?",
+      "relevant": [{ "file": "09-warranty-safety.md", "section": "Making a warranty claim" }]
+    }
+  ],
+  "unanswerable": [
+    { "id": "u01", "question": "Does the GC-7 work with Zigbee devices?" },
+    { "id": "u02", "question": "What is the price of the CP-1 climate probe?" },
+    { "id": "u03", "question": "Who is the CEO of Fernhollow Systems?" },
+    { "id": "u04", "question": "How do I make sourdough bread?" },
+    { "id": "u05", "question": "What is the boiling point of water at sea level?" },
+    { "id": "u06", "question": "Can I control the greenhouse from an Apple Watch?" }
+  ]
+}
