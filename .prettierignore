@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+.cache
+package-lock.json
+# Sample corpus is evaluation data; reformatting it would change the chunks.
+eval/corpus

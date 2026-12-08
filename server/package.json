@@ -1,0 +1,38 @@
+{
+  "name": "@docs-chat/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../.env src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "eval:retrieval": "node --env-file-if-exists=../.env src/eval/retrieval.ts",
+    "download-model": "node src/embeddings/download.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.18.0",
+    "@huggingface/transformers": "4.3.2",
+    "express": "5.3.0",
+    "mongodb": "7.10.0",
+    "multer": "2.5.0",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/multer": "2.3.0",
+    "@types/node": "24.19.4",
+    "@types/supertest": "7.2.1",
+    "pino-pretty": "13.2.0",
+    "supertest": "7.3.2",
+    "vitest": "5.1.2"
+  }
+}
