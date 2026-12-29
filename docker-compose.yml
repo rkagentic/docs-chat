@@ -2,7 +2,7 @@ name: docs-chat
 
 services:
   mongo:
-    image: mongodb/mongodb-atlas-local:9.0.8
+    image: mongodb/mongodb-atlas-local:9.0.9
     hostname: mongo
     # Bound to localhost only: the local deployment runs without authentication.
     ports:
